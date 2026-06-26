@@ -37,7 +37,7 @@
         linear-gradient(300deg, rgba(243, 167, 18, 0.12), transparent 42%),
         var(--paper);
       color: var(--ink);
-      font-family: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -66,17 +66,17 @@
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 30px;
       line-height: 1.25;
       font-weight: 900;
       letter-spacing: 0;
     }
 
     header p {
-      margin-top: 6px;
+      margin-top: 8px;
       color: var(--muted);
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 900;
     }
 
     main {
@@ -113,8 +113,8 @@
 
     .lead {
       color: var(--muted);
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 900;
       line-height: 1.75;
       text-align: center;
     }
@@ -180,8 +180,9 @@
     }
 
     .question h2 {
-      font-size: 19px;
+      font-size: 21px;
       line-height: 1.45;
+      font-weight: 900;
     }
 
     .picture {
@@ -201,7 +202,7 @@
 
     .hint {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
       text-align: center;
     }
@@ -228,6 +229,21 @@
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
+    .choice-shape {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-shape svg {
+      width: 46px;
+      height: 46px;
+      display: block;
+    }
+
     .choice:active {
       transform: scale(0.98);
     }
@@ -247,7 +263,7 @@
     }
 
     .choice-text {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 900;
       line-height: 1.35;
     }
@@ -355,11 +371,11 @@
       }
 
       h1 {
-        font-size: 21px;
+        font-size: 26px;
       }
 
       .question h2 {
-        font-size: 17px;
+        font-size: 19px;
         line-height: 1.42;
       }
 
@@ -377,7 +393,7 @@
       }
 
       .choice-text {
-        font-size: 16px;
+        font-size: 18px;
       }
     }
   </style>
@@ -385,8 +401,8 @@
 <body>
   <div class="app">
     <header>
-      <h1>今日の元気パズル</h1>
-      <p>1日1回、楽しく頭を動かす小さな脳活</p>
+      <h1>おとなの脳活</h1>
+      <p>頭をやわらかくするゲーム</p>
     </header>
 
     <main>
@@ -401,30 +417,30 @@
           <circle cx="80" cy="80" r="17" fill="#ffffff"/>
         </svg>
         <div>
-          <h2 style="text-align:center;font-size:26px;font-weight:900;">今日も、ゆっくり始めましょう</h2>
-          <p class="lead" style="margin-top:12px;">色、形、向きを見ながら、いちばん合う答えを選びます。急がなくて大丈夫です。</p>
+          <h2 style="text-align:center;font-size:28px;font-weight:900;">きょうも、ゆっくり</h2>
+          <p class="lead" style="margin-top:12px;">色やかたちを見ながら、合うものをえらびます。あわてなくて大丈夫です。</p>
         </div>
         <button class="button" type="button" onclick="startGame()">はじめる</button>
       </section>
 
       <section id="screen-game" class="screen hidden">
         <div class="status">
-          <span id="question-number">第1問 / 全7問</span>
+          <span id="question-number">1問め / 全7問</span>
           <span id="score-display">ゆっくりでOK</span>
         </div>
         <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
         <div class="question"><h2 id="question-text"></h2></div>
         <div class="picture" id="canvas-area"></div>
-        <p class="hint">下の3つから、合うものを1つ選んでください</p>
+        <p class="hint">下の3つから、えらんでください</p>
         <div class="choices">
           <button class="choice" type="button" onclick="selectAnswer(1)">
-            <span class="choice-number">1</span><span id="choice-1-text" class="choice-text"></span>
+            <span class="choice-number">1</span><span id="choice-1-shape" class="choice-shape"></span><span id="choice-1-text" class="choice-text"></span>
           </button>
           <button class="choice" type="button" onclick="selectAnswer(2)">
-            <span class="choice-number">2</span><span id="choice-2-text" class="choice-text"></span>
+            <span class="choice-number">2</span><span id="choice-2-shape" class="choice-shape"></span><span id="choice-2-text" class="choice-text"></span>
           </button>
           <button class="choice" type="button" onclick="selectAnswer(3)">
-            <span class="choice-number">3</span><span id="choice-3-text" class="choice-text"></span>
+            <span class="choice-number">3</span><span id="choice-3-shape" class="choice-shape"></span><span id="choice-3-text" class="choice-text"></span>
           </button>
         </div>
       </section>
@@ -432,10 +448,10 @@
       <section id="screen-result" class="screen hidden">
         <div style="text-align:center;">
           <h2 style="font-size:27px;font-weight:900;">おつかれさまでした</h2>
-          <p class="lead" style="margin-top:8px;">今日のパズルはここまでです。</p>
+          <p class="lead" style="margin-top:8px;">きょうのゲームはここまでです。</p>
         </div>
         <div class="result-card">
-          <h3>今日のスコア</h3>
+          <h3>きょうのスコア</h3>
           <div class="score"><span id="final-score">0</span> / 7</div>
           <p id="result-comment"></p>
         </div>
@@ -456,7 +472,7 @@
       </div>
     </main>
 
-    <footer>見守り・脳活アプリの試作品</footer>
+    <footer>家族で見守る、やさしい脳活アプリの試作品</footer>
   </div>
 
   <script>
@@ -499,20 +515,23 @@
 
     const quizData = [
       {
-        question: "赤い丸、緑の四角、青い三角と並んでいます。次に入る形はどれでしょう？",
+        question: "赤いまる、緑のしかく、青いさんかく。\n次に入るのはどれでしょう？",
         svg: `
           <svg viewBox="0 0 320 120" aria-label="赤丸、緑四角、青三角、赤丸、緑四角、はてな">
-            <circle cx="32" cy="62" r="22" fill="var(--red)" />
-            <rect x="78" y="40" width="44" height="44" rx="7" fill="var(--green)" />
-            <polygon points="170,38 145,84 195,84" fill="var(--blue)" />
-            <circle cx="235" cy="62" r="22" fill="var(--red)" />
-            <rect x="272" y="40" width="44" height="44" rx="7" fill="var(--green)" />
-            <text x="314" y="75" fill="var(--warm)" font-size="34" font-weight="900" text-anchor="middle">?</text>
+            <circle cx="28" cy="62" r="16" fill="var(--red)" />
+            <rect x="62" y="46" width="32" height="32" rx="6" fill="var(--green)" />
+            <polygon points="128,44 110,78 146,78" fill="var(--blue)" />
+            <circle cx="178" cy="62" r="16" fill="var(--red)" />
+            <rect x="212" y="46" width="32" height="32" rx="6" fill="var(--green)" />
+            <line x1="260" y1="28" x2="260" y2="96" stroke="#d6d3d1" stroke-width="2" stroke-dasharray="5" />
+            <rect x="274" y="38" width="38" height="48" rx="8" fill="#fff7db" stroke="var(--warm)" stroke-width="3" stroke-dasharray="5"/>
+            <text x="293" y="72" fill="var(--warm)" font-size="28" font-weight="900" text-anchor="middle">?</text>
           </svg>
         `,
-        choices: ["赤い丸", "青い三角", "緑の四角"],
+        choices: ["赤いまる", "青いさんかく", "緑のしかく"],
+        choiceShapes: ["redCircle", "blueTriangle", "greenSquare"],
         correct: 2,
-        comment: "赤、緑、青の順番でくり返しています。次は青い三角です。"
+        comment: "赤、緑、青のじゅんばんです。次は青いさんかくです。"
       },
       {
         question: "矢印が右へ90度ずつ回っています。次の向きはどれでしょう？",
@@ -600,10 +619,10 @@
         comment: "上の段は、傘と靴の組み合わせです。下の段も同じにするので、緑の靴が入ります。"
       },
       {
-        question: "花、星、花、星と並んでいます。次に入るものはどれでしょう？",
+        question: "花、星、葉っぱ、花、星。\n次に入るものはどれでしょう？",
         svg: `
-          <svg viewBox="0 0 320 130" aria-label="花、星、花、星、はてな">
-            <g transform="translate(32, 64)">
+          <svg viewBox="0 0 320 130" aria-label="花、星、葉っぱ、花、星、はてな">
+            <g transform="translate(22, 64) scale(0.78)">
               <circle cx="0" cy="-18" r="12" fill="#ef476f"/>
               <circle cx="17" cy="-6" r="12" fill="#ef476f"/>
               <circle cx="10" cy="14" r="12" fill="#ef476f"/>
@@ -611,10 +630,13 @@
               <circle cx="-17" cy="-6" r="12" fill="#ef476f"/>
               <circle cx="0" cy="0" r="9" fill="#ffd166"/>
             </g>
-            <text x="74" y="74" fill="#b8aea1" font-size="26" font-weight="900">→</text>
-            <polygon points="122,31 132,55 158,55 137,70 145,96 122,80 99,96 107,70 86,55 112,55" fill="#f3a712"/>
-            <text x="172" y="74" fill="#b8aea1" font-size="26" font-weight="900">→</text>
-            <g transform="translate(218, 64)">
+            <text x="50" y="71" fill="#b8aea1" font-size="18" font-weight="900" text-anchor="middle">→</text>
+            <polygon points="76,42 82,56 97,56 85,65 90,80 76,71 62,80 67,65 55,56 70,56" fill="#f3a712"/>
+            <text x="104" y="71" fill="#b8aea1" font-size="18" font-weight="900" text-anchor="middle">→</text>
+            <path d="M119 70 C121 50 140 40 158 43 C159 63 146 83 126 83 C124 83 122 83 121 82" fill="#2f9e44"/>
+            <path d="M123 80 C133 68 143 57 156 45" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <text x="158" y="71" fill="#b8aea1" font-size="18" font-weight="900" text-anchor="middle">→</text>
+            <g transform="translate(184, 64) scale(0.78)">
               <circle cx="0" cy="-18" r="12" fill="#ef476f"/>
               <circle cx="17" cy="-6" r="12" fill="#ef476f"/>
               <circle cx="10" cy="14" r="12" fill="#ef476f"/>
@@ -622,14 +644,17 @@
               <circle cx="-17" cy="-6" r="12" fill="#ef476f"/>
               <circle cx="0" cy="0" r="9" fill="#ffd166"/>
             </g>
-            <text x="258" y="74" fill="#b8aea1" font-size="26" font-weight="900">→</text>
-            <rect x="280" y="38" width="36" height="52" rx="8" fill="#fff7db" stroke="var(--warm)" stroke-width="3" stroke-dasharray="5"/>
-            <text x="298" y="75" fill="var(--warm)" font-size="28" font-weight="900" text-anchor="middle">?</text>
+            <text x="212" y="71" fill="#b8aea1" font-size="18" font-weight="900" text-anchor="middle">→</text>
+            <polygon points="238,42 244,56 259,56 247,65 252,80 238,71 224,80 229,65 217,56 232,56" fill="#f3a712"/>
+            <text x="266" y="71" fill="#b8aea1" font-size="18" font-weight="900" text-anchor="middle">→</text>
+            <rect x="276" y="42" width="34" height="44" rx="8" fill="#fff7db" stroke="var(--warm)" stroke-width="3" stroke-dasharray="5"/>
+            <text x="293" y="73" fill="var(--warm)" font-size="26" font-weight="900" text-anchor="middle">?</text>
           </svg>
         `,
-        choices: ["花", "星", "丸"],
-        correct: 2,
-        comment: "花、星、花、星の順番でくり返しています。次は星です。"
+        choices: ["花", "星", "葉っぱ"],
+        choiceShapes: ["flower", "star", "leaf"],
+        correct: 3,
+        comment: "花、星、葉っぱのじゅんばんです。次は葉っぱです。"
       }
     ];
 
@@ -695,15 +720,43 @@
       loadQuestion();
     }
 
+    function choiceShapeSvg(shapeName) {
+      if (shapeName === "redCircle") {
+        return '<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="17" fill="var(--red)"/></svg>';
+      }
+      if (shapeName === "blueTriangle") {
+        return '<svg viewBox="0 0 46 46" aria-hidden="true"><polygon points="23,7 6,38 40,38" fill="var(--blue)"/></svg>';
+      }
+      if (shapeName === "greenSquare") {
+        return '<svg viewBox="0 0 46 46" aria-hidden="true"><rect x="8" y="8" width="30" height="30" rx="6" fill="var(--green)"/></svg>';
+      }
+      if (shapeName === "flower") {
+        return '<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="9" r="7" fill="#ef476f"/><circle cx="36" cy="18" r="7" fill="#ef476f"/><circle cx="31" cy="34" r="7" fill="#ef476f"/><circle cx="15" cy="34" r="7" fill="#ef476f"/><circle cx="10" cy="18" r="7" fill="#ef476f"/><circle cx="23" cy="23" r="6" fill="#ffd166"/></svg>';
+      }
+      if (shapeName === "star") {
+        return '<svg viewBox="0 0 46 46" aria-hidden="true"><polygon points="23,5 28,18 42,18 31,27 35,41 23,33 11,41 15,27 4,18 18,18" fill="#f3a712"/></svg>';
+      }
+      if (shapeName === "leaf") {
+        return '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 27 C10 12 25 5 39 8 C40 23 30 38 14 38 C13 38 12 38 11 37" fill="#2f9e44"/><path d="M12 35 C20 27 27 20 37 10" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>';
+      }
+      return "";
+    }
+
     function loadQuestion() {
       const q = quizData[currentQuestionIndex];
-      document.getElementById("question-number").innerText = `第${currentQuestionIndex + 1}問 / 全${quizData.length}問`;
+      document.getElementById("question-number").innerText = `${currentQuestionIndex + 1}問め / 全${quizData.length}問`;
       document.getElementById("score-display").innerText = `正解 ${score}問`;
       document.getElementById("question-text").innerText = q.question;
       document.getElementById("canvas-area").innerHTML = q.svg;
       document.getElementById("choice-1-text").innerText = q.choices[0];
       document.getElementById("choice-2-text").innerText = q.choices[1];
       document.getElementById("choice-3-text").innerText = q.choices[2];
+      for (let i = 1; i <= 3; i++) {
+        const shape = document.getElementById(`choice-${i}-shape`);
+        const shapeName = q.choiceShapes ? q.choiceShapes[i - 1] : "";
+        shape.innerHTML = choiceShapeSvg(shapeName);
+        shape.style.display = shapeName ? "flex" : "none";
+      }
       document.getElementById("progress-bar").style.width = `${((currentQuestionIndex + 1) / quizData.length) * 100}%`;
       startTime = Date.now();
     }
